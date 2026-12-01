@@ -1,0 +1,24 @@
+# Render Blueprint — Alumni Mentorship Platform API
+# How to use: push this repo to GitHub, then in Render go to
+# Dashboard -> New -> Blueprint, connect the repo, and Render reads this file.
+# Or skip this file and create the Web Service manually (see docs/DEPLOY.md).
+# NOTE: Render sets PORT automatically — do not set it here.
+services:
+  - type: web
+    name: alumni-mentorship-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # set in Render dashboard -> your Atlas mongodb+srv:// string
+      - key: JWT_SECRET
+        generateValue: true # Render generates a long random secret
+      - key: FRONTEND_URL
+        sync: false # set after Vercel deploy -> your https://....vercel.app URL
+      - key: BACKEND_URL
+        sync: false # set after first deploy -> this service's own https://....onrender.com URL

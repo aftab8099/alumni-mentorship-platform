@@ -1,0 +1,12 @@
+const mongoose = require('mongoose');
+
+const reviewSchema = new mongoose.Schema({
+  booking: { type: mongoose.Schema.Types.ObjectId, ref: 'Booking', required: true, unique: true },
+  student: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  mentor: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  mentorProfile: { type: mongoose.Schema.Types.ObjectId, ref: 'MentorProfile', required: true },
+  rating: { type: Number, required: true, min: 1, max: 5 },
+  comment: { type: String, default: '' },
+}, { timestamps: true });
+
+module.exports = mongoose.model('Review', reviewSchema);

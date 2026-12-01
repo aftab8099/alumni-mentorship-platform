@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+# Env files — NEVER commit a real .env (backend/.env has the live JWT secret)
+**/.env
+**/.env.local
+!**/.env.example
+# Build output
+dist/
+build/
+# Logs
+*.log
+# OS / editor
+.DS_Store
